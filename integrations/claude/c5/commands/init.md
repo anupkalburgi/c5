@@ -58,3 +58,8 @@ Run `c5 context` and tell the user in a few lines what was set up: the project n
 About. Mention that `c5 web` shows the project in the browser, and that you will record plans, decisions and
 progress with c5 from now on. Offer to record the current plan if they describe what they're working on
 (`c5 add plan "…"`).
+
+Then offer the c5 status line, which shows the project, the current focus and what needs the user under the
+prompt in every session (for example `c5 BIL · ▸ BIL-12 Exact tax rounding · 2 need attention`). If they agree,
+run `c5 install statusline` and pass on what it prints: it takes effect in new sessions, and it leaves a status
+line they already have alone and says how to add c5 to it.

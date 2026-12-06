@@ -129,6 +129,19 @@ The plugin gives Claude Code:
 - `/c5:init`, which sets up the current folder
 - a skill that tells Claude when to record plans, bugs, decisions, experiments and handoffs
 
+Optionally, show c5 in Claude Code's status line, under the prompt:
+
+```sh
+c5 install statusline
+```
+
+It reads `c5 BIL · ▸ BIL-12 Exact tax rounding · 2 need attention`: the project, what this session is working
+on, and how many items need you (overdue, due, ripe, waiting on you, or a question you asked). In a git repository
+that isn't set up yet it reads `c5 · not set up here · /c5:init`; elsewhere it's empty. The command adds a
+`statusLine` entry to `~/.claude/settings.json` (keeping a backup) and takes effect in new sessions. If you already
+have a status line, it leaves yours alone: have your script run `c5 hook claude statusline` with the same input and
+print its line next to yours.
+
 **Codex and other agents** that read an `AGENTS.md` file:
 
 ```sh

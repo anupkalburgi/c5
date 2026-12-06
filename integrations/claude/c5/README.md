@@ -13,6 +13,8 @@ connects Claude Code to it:
 - **`/c5:init` command**: sets up the current folder. It proposes a project name and key (or an existing project
   to link), runs `c5 project init` once you agree, then drafts the project's About from the repository for you to
   review. `/c5:init "Billing Service" BIL` skips the question.
+- **Status line** (optional, `c5 install statusline`): shows the project, the session's focus and how many items
+  need you under the prompt.
 - **c5 skill**: tells Claude when to record work with the `c5` CLI: focus, progress, bugs, revisits,
   decisions and handoffs.
 

@@ -36,6 +36,7 @@ Connect your agents:
 c5 install claude                                  # writes the Claude Code plugin, then add it:
 claude plugin marketplace add ~/.c5/integrations/claude
 claude plugin install c5@c5
+c5 install statusline                              # optional: the project, focus and what needs you, under the prompt
 c5 install agents-md                               # adds the c5 section to ~/.codex/AGENTS.md (or --file PATH)
 ```
 

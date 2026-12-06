@@ -63,8 +63,8 @@ does its work and exits. A daemon (`c5 serve`) is planned for the UIs, not for c
 | `crates/c5-web` | `c5 web`: a single-threaded tiny_http server on 127.0.0.1 with an embedded single-page app (`assets/`, no build step) and a JSON API (`api.rs`) over `Store`. Per-run token traded for an HttpOnly SameSite=Strict cookie, Host-header check, `X-C5` header on writes, strict CSP. |
 | `crates/c5/src/main.rs` | clap definitions and dispatch. Builds a `Caller` (cwd, agent, session, project) from flags and env. |
 | `print.rs` | Human-readable output. `--json` prints the same structs serialized. |
-| `hook.rs` | `c5 hook claude session-start|prompt|session-end`: reads the hook payload from stdin, never fails the session. |
-| `install.rs` | `c5 install claude|agents-md`: writes integrations embedded in the binary (`include_str!`). |
+| `hook.rs` | `c5 hook claude session-start|prompt|session-end|statusline`: reads the hook payload from stdin, never fails the session. |
+| `install.rs` | `c5 install claude|statusline|agents-md`: writes integrations embedded in the binary (`include_str!`). |
 | `integrations/` | Sources of the Claude Code plugin (local marketplace: hooks, the c5 skill, the `/c5:init` command) and the AGENTS.md section. |
 
 ## 3. Storage

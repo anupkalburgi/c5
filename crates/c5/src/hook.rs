@@ -11,8 +11,8 @@ use serde::Deserialize;
 
 #[derive(Subcommand)]
 pub enum HookCmd {
-    /// Claude Code: `session-start` (prints the brief), `prompt` (recalls decisions for the user's message) or
-    /// `session-end`.
+    /// Claude Code: `session-start` (prints the brief), `prompt` (recalls decisions for the user's message),
+    /// `session-end`, or `statusline` (one line for the status line setting).
     Claude {
         event: String,
         #[arg(long, default_value_t = 1500)]
@@ -136,9 +136,42 @@ fn run_inner(store: &mut Store, caller: &Caller, cmd: HookCmd) -> Result<()> {
         "session-end" => {
             store.end_session(&caller, None)?;
         }
-        other => anyhow::bail!("unknown Claude hook event '{other}' (expected session-start, prompt or session-end)"),
+        "statusline" => {
+            let line = statusline(store, &caller, payload.session_id.as_deref())?;
+            if !line.is_empty() {
+                println!("{line}");
+            }
+        }
+        other => anyhow::bail!(
+            "unknown Claude hook event '{other}' (expected session-start, prompt, session-end or statusline)"
+        ),
     }
     Ok(())
+}
+
+/// One line for Claude Code's status line: the project, the session's focus, and how much needs the user.
+/// Read-only, and empty outside projects and git repositories.
+fn statusline(store: &mut Store, caller: &Caller, harness: Option<&str>) -> Result<String> {
+    let res = store.resolve(caller)?;
+    let Some(project) = res.project else {
+        return Ok(if res.git.is_some() { "c5 · not set up here · /c5:init".into() } else { String::new() });
+    };
+    let key = project.meta.key;
+    let mut parts = vec![format!("c5 {key}")];
+    let session = match harness {
+        Some(h) => c5_core::index::session_by_harness(&store.conn, AGENT_CLAUDE, h)?.map(|(s, _)| s),
+        None => None,
+    };
+    if let Some(id) = session.filter(|s| s.meta.project == key && s.meta.ended.is_none()).and_then(|s| s.meta.focus)
+        && let Ok(item) = store.item(&id)
+    {
+        parts.push(format!("▸ {id} {}", context::first_line(&item.meta.title, 40)));
+    }
+    let n = store.attention(&key, None)?.reminders().count();
+    if n > 0 {
+        parts.push(format!("{n} need{} attention", if n == 1 { "s" } else { "" }));
+    }
+    Ok(parts.join(" · "))
 }
 
 /// Once per item, reason and local day: a new day re-surfaces what is still overdue.
