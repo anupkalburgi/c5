@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 - **Renamed to c5** (from t9): the binary, `~/.c5`, `.c5`, the `C5_*` environment variables and the plugin.
 - **`/c5:init` in the Claude Code plugin.** Sets up the current folder: proposes a project name and key (or an
   existing project to link), creates it once you agree, and drafts the project's About from the repository for
   you to review. `/c5:init "Billing Service" BIL` skips the question. Re-run `c5 install claude` to get it.
+- **c5 in Claude Code's status line.** `c5 install statusline` shows the project, the session's focus and how many
+  items need you under the prompt (`c5 BIL · ▸ BIL-12 Exact tax rounding · 2 need attention`). It adds `statusLine`
+  to `~/.claude/settings.json` and leaves an existing status line alone. `/c5:init` offers it.
 
 ## 0.2.0
 
